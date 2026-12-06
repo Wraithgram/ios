@@ -10,6 +10,8 @@ import Display
 import TelegramCore
 import TelegramPresentationData
 import AccountContext
+import PeerInfoData
+import PeerInfoData
 import WGCore
 import WGHooks
 

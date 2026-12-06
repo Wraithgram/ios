@@ -29,8 +29,6 @@
   "extras.menu.extraCacheOptionsInfo": "Лимит кэша 1 ГБ и хранение медиа 1 час в «Данные и память»",
   "extras.menu.extraLanguages": "Дополнительные языки",
   "extras.menu.extraLanguagesInfo": "Китайские варианты, японский, вьетнамский, хинди и армянский в списке языков Telegram",
-  "extras.menu.extraMuteDurations": "Больше вариантов отключения",
-  "extras.menu.extraMuteDurationsInfo": "4 часа, 8 часов и 1 день в «Уведомлениях» профиля",
   "extras.menu.groupsHeader": "Группы и каналы",
   "extras.menu.hiddenPinnedMenuItem": "«Показать закреп» в меню профиля",
   "extras.menu.hiddenPinnedMenuItemInfo": "Возвращает закреплённое сообщение, если панель закрепа была закрыта",

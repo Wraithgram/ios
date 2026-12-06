@@ -4,6 +4,7 @@ import SafariServices
 import Display
 import TelegramCore
 import AccountContext
+import ShareController
 import WGCore
 import WGFeaturesShared
 import WGExtrasHooks
@@ -26,10 +27,11 @@ enum WGExtrasLinks {
             let present = link.present
             return [
                 WGExtrasLinkAction(title: WGStrings.Extras.Link.forward, iconName: "Chat/Context Menu/Forward", action: {
-                    present(context.sharedContext.makeShareController(context: context, params: ShareControllerParams(subject: .url(url))))
+                    present(context.sharedContext.makeShareScreen(context: context, params: ShareControllerParams(subject: .url(url))))
                 }),
                 WGExtrasLinkAction(title: WGStrings.Extras.Link.share, iconName: "Chat/Context Menu/Share", action: {
-                    present(context.sharedContext.makeShareController(context: context, params: ShareControllerParams(subject: .url(url), externalShare: true, immediateExternalShare: true)))
+                    // The system share sheet straight away (Telegram 13.5 dropped `immediateExternalShare`); it presents itself.
+                    presentExternalShare(context: context, subject: .url(url))
                 })
             ]
         })

@@ -47,6 +47,11 @@ if [ "$status" != "0" ] && [ -z "$conflicts" ]; then
     exit 1
 fi
 
+# git apply leaves a checked-out submodule at its old commit; point every gitlink at the release's commit.
+git ls-tree -r "$NEW" | awk '$2 == "commit" { print $3 "\t" $4 }' | while IFS=$'\t' read -r sha path; do
+    [ "$(git ls-tree HEAD -- "$path" | awk '{ print $3 }')" = "$sha" ] || git update-index --add --cacheinfo "160000,$sha,$path"
+done
+
 echo "$NEW" > "$BASE_FILE"
 git add "$BASE_FILE"
 echo

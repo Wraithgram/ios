@@ -24,7 +24,8 @@ import HorizontalTabsComponent
 import GlassBackgroundComponent
 import ChatListTitleView
 
-final class WGChatListBottomFolderStrip {
+// Public: chat list v2 (ChatListV2Screen) hosts the strip too, through ChatListUI's copy of this file.
+public final class WGChatListBottomFolderStrip {
     /// Gap between the strip and the tab bar; the same again under the list's last row.
     private static let spacing: CGFloat = 8.0
 
@@ -32,15 +33,15 @@ final class WGChatListBottomFolderStrip {
     /// The `.flat` host; at most one of `host` / `flatHost` exists.
     private var flatHost: WGFlatFolderStripView?
     /// Height the list leaves free at its bottom for the strip; 0 while the strip is not shown.
-    private(set) var reservedHeight: CGFloat = 0.0
+    public private(set) var reservedHeight: CGFloat = 0.0
 
-    init() {
+    public init() {
     }
 
     /// The tabs for the header. With «Папки внизу» on they go to the strip (laid out here, in
     /// `parentView` above `aboveView`) and the header gets nil. `isHidden`: search or an inline
     /// forum covers the list — the strip fades out, the tabs still stay out of the header.
-    func takeTabs(_ tabs: AnyComponent<Empty>?, context: AccountContext, layout: ContainerViewLayout, theme: PresentationTheme, parentView: UIView, aboveView: UIView, isHidden: Bool, transition: ComponentTransition) -> AnyComponent<Empty>? {
+    public func takeTabs(_ tabs: AnyComponent<Empty>?, context: AccountContext, layout: ContainerViewLayout, theme: PresentationTheme, parentView: UIView, aboveView: UIView, isHidden: Bool, transition: ComponentTransition) -> AnyComponent<Empty>? {
         let strip = wgChatListFolderStrip(context: context)
         if !strip.atBottom {
             self.remove(transition: transition)
@@ -124,13 +125,13 @@ final class WGChatListBottomFolderStrip {
     }
 
     /// Follows a swipe between folders, as the header's tabs do (ChatListController).
-    func updateTabSwitchFraction(fraction: CGFloat, isDragging: Bool, transition: ComponentTransition) {
+    public func updateTabSwitchFraction(fraction: CGFloat, isDragging: Bool, transition: ComponentTransition) {
         self.tabsView?.updateTabSwitchFraction(fraction: fraction, isDragging: isDragging, transition: transition)
     }
 
     /// The folder order after the tabs were reordered in the strip, as ChatListController maps the
     /// header's (`Int32.min` — «All chats» — is 0). Nil when nothing was reordered here.
-    var reorderedFilterIds: [Int32]? {
+    public var reorderedFilterIds: [Int32]? {
         guard let itemIds = self.tabsView?.reorderedItemIds else {
             return nil
         }

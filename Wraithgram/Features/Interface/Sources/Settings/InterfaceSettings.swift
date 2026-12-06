@@ -105,6 +105,10 @@ enum InterfaceSettings {
     /// A numeric query in the chat list search also looks the id up. On by default: Swiftgram does it
     /// always (W6-SGD, owner's decision 2026-10-29).
     static let searchById = WGSetting<Bool>("interface.chatList.searchById", default: true)
+    /// «Новый список чатов»: Telegram's chat list v2 (`ChatListV2Screen`) or, off, the old screen
+    /// (`ChatListControllerImpl`). On by default, as in Telegram; read once per launch
+    /// (`WGChatListChromeHooks.legacyScreen`), and Telegram's server killswitch still opens the old one.
+    static let newChatList = WGSetting<Bool>("interface.chatList.newList", default: true, flags: [.requiresRestart])
 
     // MARK: Avatars (square_avatars)
 
@@ -234,6 +238,7 @@ enum InterfaceSettings {
         let _ = InterfaceSettings.hideProxySponsor
         let _ = InterfaceSettings.hideConnectionText
         let _ = InterfaceSettings.searchById
+        let _ = InterfaceSettings.newChatList
 
         let _ = InterfaceSettings.avatarCorners
         let _ = InterfaceSettings.roundAvatarsInForums

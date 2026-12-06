@@ -14,7 +14,6 @@ swift_library(
         "//Wraithgram/WGCore:WGCore",
         "//Wraithgram/WGHooks:WGHooks",
         "//submodules/AsyncDisplayKit",
-        "//submodules/LottieSettings:LottieSettings",
         "//submodules/Display",
         "//submodules/TelegramCore",
         "//submodules/AccountContext",
@@ -29,6 +28,7 @@ swift_library(
         "//submodules/TelegramUI/Components/Chat/ChatMessageItem",
         "//submodules/TelegramUI/Components/Chat/ChatMessageTransitionNode",
         "//submodules/TelegramAnimatedStickerNode",
+        "//submodules/UrlEscaping",
     ],
     visibility = [
         "//visibility:public",

@@ -117,10 +117,13 @@ private final class WGChatProfileSwipe: NSObject, UIGestureRecognizerDelegate {
             guard let self, let peer, let controller = self.controller, let navigationController = controller.navigationController as? NavigationController else {
                 return
             }
-            guard let infoController = context.sharedContext.makePeerInfoController(context: context, updatedPresentationData: nil, peer: peer, mode: .generic, avatarInitiallyExpanded: false, fromChat: true, requestsContext: nil) else {
-                return
+            // Telegram 13.5 builds the profile asynchronously (a bot's profile may be its widget page).
+            Task { @MainActor [weak navigationController] in
+                guard let infoController = await context.sharedContext.makePeerInfoController(context: context, updatedPresentationData: nil, peer: peer, mode: .generic, avatarInitiallyExpanded: false, fromChat: true, requestsContext: nil), let navigationController else {
+                    return
+                }
+                navigationController.pushViewController(infoController)
             }
-            navigationController.pushViewController(infoController)
         }))
     }
 }

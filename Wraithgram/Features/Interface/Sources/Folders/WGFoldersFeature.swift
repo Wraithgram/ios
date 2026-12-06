@@ -88,32 +88,14 @@ enum WGFoldersFeature {
         })
     }
 
-    private static func containerNode(of controller: ViewController) -> ChatListContainerNode? {
-        guard controller.isNodeLoaded, let subnodes = controller.displayNode.subnodes else {
-            return nil
-        }
-        for subnode in subnodes {
-            if let container = subnode as? ChatListContainerNode {
-                return container
-            }
-        }
-        return nil
-    }
-
     static func saveCurrentFolders() {
         guard InterfaceSettings.rememberLastFolder.value else {
             return
         }
         for entry in WGRootRegistry.shared.allEntries {
-            guard let context = entry.context, let chatList = entry.chatList, let container = WGFoldersFeature.containerNode(of: chatList) else {
+            // Either chat list screen (the old one or v2) answers through ChatListMenuHost; nil = not known yet.
+            guard let context = entry.context, let value = (entry.chatList as? ChatListMenuHost)?.wgSelectedFolderId else {
                 continue
-            }
-            let value: Int32
-            switch container.currentItemFilter {
-            case .all:
-                value = 0
-            case let .filter(id):
-                value = id
             }
             if InterfaceSettings.lastFolder.value(for: context.account.id.wg) != value {
                 InterfaceSettings.lastFolder.set(value, for: context.account.id.wg)

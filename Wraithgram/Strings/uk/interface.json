@@ -211,6 +211,8 @@
   "interface.menu.inputEditorInfo": "Відкриває «Обране» й дає рухати поле та кнопки пальцем",
   "interface.menu.inputHeader": "Поле введення",
   "interface.menu.islandBadge": "Бейдж під островом",
+  "interface.menu.newChatList": "Новий список чатів",
+  "interface.menu.newChatListInfo": "Вимк. — попередній список чатів. Застосується після перезапуску",
   "interface.menu.number": "{value}",
   "interface.menu.offLabel": "Вимк.",
   "interface.menu.ownBadgeLabel": "Свій",

@@ -12,7 +12,7 @@ import WGCore
 
 public struct WGChatListContainerLayout {
     public let context: AccountContext
-    /// ChatListControllerNode.
+    /// The screen's node: ChatListControllerNode (old list) or the chat list v2 screen's display node.
     public let node: ASDisplayNode
     public let layout: ContainerViewLayout
     public let navigationBarHeight: CGFloat
@@ -20,8 +20,9 @@ public struct WGChatListContainerLayout {
     /// Height Wraithgram's own bottom chrome takes above `layout.intrinsicInsets.bottom` (the
     /// «Папки внизу» strip with its gaps); 0 = none. Floating buttons go above it.
     public let bottomAccessoryHeight: CGFloat
-    /// The list itself (the container of the chat list pages), a subview of `node.view`. Decorations
-    /// of the list's content belong right above it — under the folder strip, search and the rest.
+    /// The list itself (the container of the chat list pages): a subview of `node.view` on the old
+    /// list, of the screen's component view on v2. Decorations of the list's content belong right above
+    /// it, in its superview — under the folder strip, search and the rest.
     public let contentView: UIView?
 }
 
@@ -42,6 +43,11 @@ public enum WGChatListChromeHooks {
     /// Policy: `false` turns off "swipe right to record a story" on the chat list.
     public static let storyCameraSwipe = WGHookPoint<(AccountContext) -> Bool?>("chatListChrome.storyCameraSwipe")
 
+    /// Policy (first non-nil wins): `true` = open the old chat list (`ChatListControllerImpl`) instead of
+    /// chat list v2. Asked once per process, at launch, when the app latches which screen it makes
+    /// (`SharedAccountContextImpl.latchChatListV2`); Telegram's server killswitch still wins over `false`.
+    public static let legacyScreen = WGHookPoint<() -> Bool?>("chatListChrome.legacyScreen")
+
     public static func notifyContainerDidLayout(context: AccountContext, node: ASDisplayNode, layout: ContainerViewLayout, navigationBarHeight: CGFloat, transition: ContainedViewLayoutTransition, bottomAccessoryHeight: CGFloat = 0.0, contentView: UIView? = nil) {
         if WGChatListChromeHooks.containerDidLayout.isEmpty {
             return
@@ -60,6 +66,15 @@ public enum WGChatListChromeHooks {
         for handler in WGChatListChromeHooks.navigationBarDidLayout.handlers {
             handler(value)
         }
+    }
+
+    public static func prefersLegacyChatList() -> Bool {
+        for handler in WGChatListChromeHooks.legacyScreen.handlers {
+            if let value = handler() {
+                return value
+            }
+        }
+        return false
     }
 
     public static func allowsStoryCameraSwipe(context: AccountContext) -> Bool {

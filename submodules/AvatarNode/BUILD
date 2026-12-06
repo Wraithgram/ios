@@ -27,6 +27,7 @@ swift_library(
         "//submodules/ComponentFlow",
         "//submodules/TelegramUI/Components/Stories/AvatarStoryIndicatorComponent",
         "//submodules/DirectMediaImageCache",
+        "//submodules/AvatarPlaceholderColors",
         # WRAITH: hook points
         "//Wraithgram/WGCore:WGCore",
     ],

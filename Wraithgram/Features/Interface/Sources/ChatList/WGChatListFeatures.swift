@@ -71,6 +71,11 @@ enum WGChatListFeature {
             }
         })
 
+        // «Новый список чатов» off: the old screen from the next launch (asked once, at launch).
+        WGChatListChromeHooks.legacyScreen.register({
+            return InterfaceSettings.newChatList.value ? nil : true
+        })
+
         // SG-B4.
         WGChatListChromeHooks.storyCameraSwipe.register({ _ in
             return InterfaceSettings.disableStoryCameraSwipe.value ? false : nil

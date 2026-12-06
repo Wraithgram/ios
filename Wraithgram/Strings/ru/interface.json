@@ -211,6 +211,8 @@
   "interface.menu.inputEditorInfo": "Открывает «Избранное» и даёт двигать поле и кнопки пальцем",
   "interface.menu.inputHeader": "Поле ввода",
   "interface.menu.islandBadge": "Бейдж под островом",
+  "interface.menu.newChatList": "Новый список чатов",
+  "interface.menu.newChatListInfo": "Выкл. — прежний список чатов. Применится после перезапуска",
   "interface.menu.number": "{value}",
   "interface.menu.offLabel": "Выкл.",
   "interface.menu.ownBadgeLabel": "Свой",

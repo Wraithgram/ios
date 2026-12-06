@@ -28,6 +28,7 @@ swift_library(
         "//submodules/ContextUI:ContextUI",
         "//submodules/AppBundle:AppBundle",
         "//submodules/UndoUI:UndoUI",
+        "//submodules/ShareController:ShareController",
         "//submodules/PeerInfoUI:PeerInfoUI",
         "//submodules/ChatInterfaceState:ChatInterfaceState",
         # «Переслать без автора»: the picker's comment and «Запланировать» (as in Telegram's forward).

@@ -215,6 +215,8 @@
   "interface.menu.inputEditorInfo": "يفتح «الرسائل المحفوظة» ويتيح لك تحريك الحقل والأزرار بإصبعك",
   "interface.menu.inputHeader": "حقل الإدخال",
   "interface.menu.islandBadge": "شارة تحت الجزيرة",
+  "interface.menu.newChatList": "قائمة الدردشات الجديدة",
+  "interface.menu.newChatListInfo": "عند الإيقاف: قائمة الدردشات السابقة. يُطبَّق بعد إعادة التشغيل",
   "interface.menu.number": "{value}",
   "interface.menu.offLabel": "متوقف",
   "interface.menu.ownBadgeLabel": "خاصة",

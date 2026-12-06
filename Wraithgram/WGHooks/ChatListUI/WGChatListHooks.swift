@@ -102,7 +102,8 @@ public enum WGChatListHooks {
     public static let accessoryPeers = WGHookPoint<(AccountContext) -> Signal<Set<EnginePeer.Id>, NoError>>("chatList.accessoryPeers")
 }
 
-// MARK: - Call-site helpers (ChatListUI internal)
+// MARK: - Call-site helpers (ChatListUI internal; the public ones are also called by chat list v2,
+// ChatListV2Screen, which reaches these points through ChatListUI's copy — never compile this file into it)
 
 /// The context the preview points see: a chat row, or the «Archived Chats» row with the archived chat
 /// and message it previews (a locked chat must not show through there either).
@@ -149,7 +150,7 @@ func wgChatListRowDidLayout(_ node: ChatListItemNode, item: ChatListItem, avatar
     }
 }
 
-func wgChatListHeaderRightButtons(_ buttons: [NavigationBarComponent.Button], context: AccountContext, location: ChatListControllerLocation) -> [NavigationBarComponent.Button] {
+public func wgChatListHeaderRightButtons(_ buttons: [NavigationBarComponent.Button], context: AccountContext, location: ChatListControllerLocation) -> [NavigationBarComponent.Button] {
     if WGChatListHooks.headerRightButtons.isEmpty {
         return buttons
     }
@@ -162,7 +163,7 @@ func wgChatListHeaderRightButtons(_ buttons: [NavigationBarComponent.Button], co
 }
 
 
-func wgChatListStorySubscriptions(_ signal: Signal<EngineStorySubscriptions, NoError>, context: AccountContext) -> Signal<EngineStorySubscriptions, NoError> {
+public func wgChatListStorySubscriptions(_ signal: Signal<EngineStorySubscriptions, NoError>, context: AccountContext) -> Signal<EngineStorySubscriptions, NoError> {
     if WGChatListHooks.storySubscriptions.isEmpty {
         return signal
     }
@@ -199,7 +200,7 @@ func wgChatListRevealsSpoilers(_ message: EngineMessage, context: AccountContext
 
 /// For ChatListNode (owner W3-3): the merged set of decorated chats, nil when nobody decorates rows
 /// (the node then subscribes to nothing and its state stays upstream's).
-func wgChatListAccessoryPeers(context: AccountContext) -> Signal<Set<EnginePeer.Id>, NoError>? {
+public func wgChatListAccessoryPeers(context: AccountContext) -> Signal<Set<EnginePeer.Id>, NoError>? {
     if WGChatListHooks.accessoryPeers.isEmpty {
         return nil
     }
@@ -240,7 +241,7 @@ func wgChatListRevealOptions(_ options: [ItemListRevealOption], item: ChatListIt
     return result
 }
 
-func wgChatListFilterTabs(_ entries: [ChatListFilterTabEntry], context: AccountContext) -> [ChatListFilterTabEntry] {
+public func wgChatListFilterTabs(_ entries: [ChatListFilterTabEntry], context: AccountContext) -> [ChatListFilterTabEntry] {
     if WGChatListHooks.filterTabs.isEmpty {
         return entries
     }
@@ -253,7 +254,7 @@ func wgChatListFilterTabs(_ entries: [ChatListFilterTabEntry], context: AccountC
 
 /// WRAITH hook target: the folder items `reloadFilters` builds the tabs from — re-emitted whenever a
 /// `filterTabsChanges` signal does. Without handlers: `signal` unchanged.
-func wgChatListFilterItemsWithTabChanges<T>(_ signal: Signal<T, NoError>, context: AccountContext) -> Signal<T, NoError> {
+public func wgChatListFilterItemsWithTabChanges<T>(_ signal: Signal<T, NoError>, context: AccountContext) -> Signal<T, NoError> {
     if WGChatListHooks.filterTabsChanges.isEmpty {
         return signal
     }
@@ -266,7 +267,7 @@ func wgChatListFilterItemsWithTabChanges<T>(_ signal: Signal<T, NoError>, contex
 
 // The tab the list opens on is chosen from the unfiltered folders (upstream falls back to
 // «All chats»), so when a handler hid it the first tab that is still shown is taken instead.
-func wgChatListSelectedFilterTab(_ selected: ChatListFilterTabEntryId, tabs: [ChatListFilterTabEntry]) -> ChatListFilterTabEntryId {
+public func wgChatListSelectedFilterTab(_ selected: ChatListFilterTabEntryId, tabs: [ChatListFilterTabEntry]) -> ChatListFilterTabEntryId {
     if WGChatListHooks.filterTabs.isEmpty {
         return selected
     }

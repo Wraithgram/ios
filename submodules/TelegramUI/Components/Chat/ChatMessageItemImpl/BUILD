@@ -13,6 +13,8 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
+        "//submodules/TelegramUI/Components/StaticGlassBackground",
+        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
         # WRAITH: appearance snapshot, online dot (W2-4)
         "//Wraithgram/Features/Appearance:WGAppearanceSettings",
         "//submodules/PeerOnlineMarkerNode:PeerOnlineMarkerNode",

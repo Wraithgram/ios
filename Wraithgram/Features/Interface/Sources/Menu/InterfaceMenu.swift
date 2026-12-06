@@ -10,7 +10,7 @@ import WGFeaturesShared
 
 /// The zone's part of the menu: «Оформление › Список чатов / Панели / Иконки» and the Settings
 /// half of «Профиль и Настройки». Every setting has one row; every row applies at once except the
-/// app icon (iOS asks itself) — nothing here restarts the app.
+/// app icon (iOS asks itself) and «Новый список чатов», which applies after a restart.
 enum InterfaceMenu {
     private static let chatListStories = WGMenuSectionID("appearance.chatList.stories")
     private static let chatListPreviews = WGMenuSectionID("appearance.chatList.previews")
@@ -72,6 +72,9 @@ enum InterfaceMenu {
                 rows[index].authorName = nil
             }
         })
+
+        // Which chat list screen opens: read once per launch (`.requiresRestart`).
+        WGMenuRegistry.register(WGMenuRow(id: "interface.chatList.newList", section: main, order: 150, title: { WGStrings.Interface.Menu.newChatList }, subtitle: { WGStrings.Interface.Menu.newChatListInfo }, kind: .toggle(.global(InterfaceSettings.newChatList))))
 
         let toggles: [(String, Int, () -> String, (() -> String)?, WGSetting<Bool>, () -> [String])] = [
             ("interface.chatList.compact", 200, { WGStrings.Interface.Menu.compactList }, { WGStrings.Interface.Menu.compactListInfo }, InterfaceSettings.compactList, { [] }),

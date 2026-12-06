@@ -126,8 +126,8 @@ private final class WGChatListFooterDecor {
     private static var key: UInt8 = 0
 
     private weak var node: ASDisplayNode?
-    /// The list's own view: the band lies right above it, so the chrome over the list (the
-    /// «Папки внизу» strip, search) stays above the band.
+    /// The list's own view: the band lies right above it, in its superview, so the chrome over the
+    /// list (the «Папки внизу» strip, search, v2's header) stays above the band.
     private weak var contentView: UIView?
     private let bandView = WGEdgeBandView(edge: .bottom)
     private var layout: ContainerViewLayout?
@@ -173,10 +173,12 @@ private final class WGChatListFooterDecor {
         if !showsGradient {
             return
         }
-        if let contentView = self.contentView, contentView.superview === node.view {
-            let subviews = node.view.subviews
+        // Right above the list in its own superview: the node's view on the old list, the screen's
+        // component view on chat list v2 (its header and toolbar stay above the band there too).
+        if let contentView = self.contentView, let host = contentView.superview {
+            let subviews = host.subviews
             if let contentIndex = subviews.firstIndex(where: { $0 === contentView }), !(contentIndex + 1 < subviews.count && subviews[contentIndex + 1] === self.bandView) {
-                node.view.insertSubview(self.bandView, aboveSubview: contentView)
+                host.insertSubview(self.bandView, aboveSubview: contentView)
             }
         } else if self.bandView.superview !== node.view {
             node.view.addSubview(self.bandView)

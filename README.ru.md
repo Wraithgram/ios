@@ -14,7 +14,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/iOS-15.0%2B-black?logo=apple" alt="iOS 15.0 и новее">
-  <img src="https://img.shields.io/badge/Telegram-13.1.2-26A5E4?logo=telegram&logoColor=white" alt="Основан на Telegram iOS 13.1.2">
+  <img src="https://img.shields.io/badge/Telegram-13.5-26A5E4?logo=telegram&logoColor=white" alt="Основан на Telegram iOS 13.5">
   <img src="https://img.shields.io/badge/Swift-F05138?logo=swift&logoColor=white" alt="Swift">
   <img src="https://img.shields.io/badge/distribution-source%20only-555" alt="Распространяется только исходным кодом">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-blue" alt="Лицензия: GPL-2.0"></a>
@@ -25,7 +25,7 @@
 </p>
 
 Wraithgram — форк официального приложения [Telegram iOS](https://github.com/TelegramMessenger/Telegram-iOS)
-(13.1.2), сделанный на основе форка [Ghostgram](https://github.com/ichmagmaus111/ghostgram):
+(13.5), сделанный на основе форка [Ghostgram](https://github.com/ichmagmaus111/ghostgram):
 
 ```text
 Telegram iOS  ──▶  Ghostgram (ichmagmaus111/ghostgram)  ──▶  Wraithgram

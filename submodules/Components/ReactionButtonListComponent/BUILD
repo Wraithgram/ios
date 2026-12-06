@@ -27,6 +27,7 @@ swift_library(
         # WRAITH: small reactions (WGAppearanceSnapshot.current)
         "//Wraithgram/Features/Appearance:WGAppearanceSettings",
         "//submodules/TelegramUI/Components/AnimatedTextComponent",
+        "//submodules/TelegramUI/Components/StaticGlassBackground",
     ],
     visibility = [
         "//visibility:public",

@@ -51,7 +51,6 @@ enum WGExtrasMenu {
 
     private static func registerMessages() {
         // Under «Уведомления» (category screen).
-        WGMenuRegistry.register(toggle("extras.extraMuteDurations", section: WGExtrasMenu.notificationsSection, order: 100, setting: WGExtrasSettings.extraMuteDurations, title: { WGStrings.Extras.Menu.extraMuteDurations }, subtitle: { WGStrings.Extras.Menu.extraMuteDurationsInfo }))
         WGMenuRegistry.register(toggle("extras.hideAccountInNotifications", section: WGExtrasMenu.notificationsSection, order: 200, setting: WGExtrasSettings.hideAccountInNotifications, title: { WGStrings.Extras.Menu.hideAccountInNotifications }, subtitle: { WGStrings.Extras.Menu.hideAccountInNotificationsInfo }))
 
         // «Чаты» (category screen).

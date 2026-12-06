@@ -141,11 +141,9 @@ func wgConsumePersonalMessageLocallyIfKept(postbox: Postbox, accountPeerId: Peer
                     break
                 }
             }
-            var updatedTags = currentMessage.tags
-            if updatedTags.contains(.unseenPersonalMessage) {
-                updatedTags.remove(.unseenPersonalMessage)
-                changed = true
-            }
+            // Telegram 13.5 keeps no unseen-mention tag on the message: the mention counters are kept per chat
+            // (MessageCounterWrites) and the server's answer clears them, so only the attribute changes here.
+            let updatedTags = currentMessage.tags
             if !changed {
                 return .skip
             }

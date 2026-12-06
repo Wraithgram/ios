@@ -5713,16 +5713,6 @@ public enum WGStrings {
                 return WGLocalization.shared.string("extras.menu.extraLanguagesInfo")
             }
 
-            /// More Mute Options
-            public static var extraMuteDurations: Swift.String {
-                return WGLocalization.shared.string("extras.menu.extraMuteDurations")
-            }
-
-            /// 4 hours, 8 hours and 1 day in a profile's «Notifications»
-            public static var extraMuteDurationsInfo: Swift.String {
-                return WGLocalization.shared.string("extras.menu.extraMuteDurationsInfo")
-            }
-
             /// Groups and Channels
             public static var groupsHeader: Swift.String {
                 return WGLocalization.shared.string("extras.menu.groupsHeader")
@@ -8039,6 +8029,16 @@ public enum WGStrings {
             /// Badge Under the Island
             public static var islandBadge: Swift.String {
                 return WGLocalization.shared.string("interface.menu.islandBadge")
+            }
+
+            /// New Chat List
+            public static var newChatList: Swift.String {
+                return WGLocalization.shared.string("interface.menu.newChatList")
+            }
+
+            /// Off: the previous chat list. Applies after restart
+            public static var newChatListInfo: Swift.String {
+                return WGLocalization.shared.string("interface.menu.newChatListInfo")
             }
 
             /// {value}

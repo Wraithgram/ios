@@ -95,7 +95,9 @@ public func wgSettingsTileIcon() -> UIImage? {
     return WGMenuIconCache.shared.settingsTile()
 }
 
-/// The «Swiftgram» and «Swiftgram Pro» rows under it: the bolt tiles of the Ghostgram mod (owner, 2026-11-09).
+/// The «Swiftgram» and «Swiftgram Pro» rows under it (owner, 2026-11-09): Swiftgram's own Settings icons
+/// (Swiftgram/Telegram-iOS, `Swiftgram/SGSettingsUI/Images.xcassets`: SwiftgramSettings, SwiftgramPro),
+/// rasterized from their PDFs at the 30 pt tile size (owner, 2026-12-06).
 func wgSwiftgramTileIcon() -> UIImage? {
     return WGMenuIconCache.swiftgramTile
 }

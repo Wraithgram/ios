@@ -29,8 +29,6 @@
   "extras.menu.extraCacheOptionsInfo": "Ліміт кешу 1 ГБ і зберігання медіа 1 годину в «Дані та пам'ять»",
   "extras.menu.extraLanguages": "Додаткові мови",
   "extras.menu.extraLanguagesInfo": "Китайські варіанти, японська, в'єтнамська, гінді та вірменська у списку мов Telegram",
-  "extras.menu.extraMuteDurations": "Більше варіантів вимкнення",
-  "extras.menu.extraMuteDurationsInfo": "4 години, 8 годин і 1 день у «Сповіщеннях» профілю",
   "extras.menu.groupsHeader": "Групи й канали",
   "extras.menu.hiddenPinnedMenuItem": "«Показати закріп» у меню профілю",
   "extras.menu.hiddenPinnedMenuItemInfo": "Повертає закріплене повідомлення, якщо панель закріпу закрили",

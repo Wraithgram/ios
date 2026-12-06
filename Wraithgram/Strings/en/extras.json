@@ -27,8 +27,6 @@
   "extras.menu.extraCacheOptionsInfo": "1 GB cache limit and 1 hour media keeping in «Data and Storage»",
   "extras.menu.extraLanguages": "More Languages",
   "extras.menu.extraLanguagesInfo": "Chinese variants, Japanese, Vietnamese, Hindi and Armenian in Telegram's language list",
-  "extras.menu.extraMuteDurations": "More Mute Options",
-  "extras.menu.extraMuteDurationsInfo": "4 hours, 8 hours and 1 day in a profile's «Notifications»",
   "extras.menu.groupsHeader": "Groups and Channels",
   "extras.menu.hiddenPinnedMenuItem": "«Show Pinned» in Profile Menu",
   "extras.menu.hiddenPinnedMenuItemInfo": "Brings the pinned message back after its bar was closed",

@@ -207,6 +207,8 @@
   "interface.menu.inputEditorInfo": "Opens Saved Messages and lets you move the field and buttons with a finger",
   "interface.menu.inputHeader": "Input field",
   "interface.menu.islandBadge": "Badge Under the Island",
+  "interface.menu.newChatList": "New Chat List",
+  "interface.menu.newChatListInfo": "Off: the previous chat list. Applies after restart",
   "interface.menu.number": "{value}",
   "interface.menu.offLabel": "Off",
   "interface.menu.ownBadgeLabel": "Own",
