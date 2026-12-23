@@ -1,0 +1,14 @@
+name: Test xcode-27 runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: xcode-27
+    steps:
+      - name: Inspect macOS and Xcode
+        run: |
+          sw_vers
+          ls -d /Applications/Xcode_*.app
+          xcodebuild -version
